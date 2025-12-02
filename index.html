@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GVEC.org HR Prompt Library - 168 Production-Ready Prompts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #031049 0%, #04143c 50%, #031535 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea 0%, #021631 25%, #040b4d 50%, #667eea 75%, #764ba2 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.25);
+            padding: 20px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255,255,255,0.35);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .stat-box strong {
+            color: #fff;
+            display: block;
+            font-size: 2.5em;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-box span {
+            color: rgba(255,255,255,0.9);
+            font-size: 1em;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .sidebar {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+        }
+
+        .filter-group h3 {
+            background: linear-gradient(135deg, #010931, #0a0744);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .filter-option:hover {
+            background: rgba(102, 126, 234, 0.15);
+            transform: translateX(5px);
+        }
+
+        .filter-option input[type="checkbox"] {
+            cursor: pointer;
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            accent-color: #667eea;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1em;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #051246, #171e86) border-box;
+            border-radius: 12px;
+            font-size: 1em;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .search-box:focus {
+            outline: none;
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .results-header {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .results-count {
+            font-size: 1.3em;
+            background: linear-gradient(135deg, #020d3f, #08053b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .view-controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        .view-btn {
+            padding: 10px 20px;
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #667eea, #100a47) border-box;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            color: #090a0a;
+        }
+
+        .view-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .view-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .prompts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 25px;
+        }
+
+        .prompt-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-left: 6px solid #667eea;
+            animation: slideUp 0.6s ease-out;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prompt-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .prompt-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .prompt-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .prompt-title {
+            font-weight: 800;
+            color: #333;
+            font-size: 1.15em;
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .prompt-role {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: rgb(0, 0, 0);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .prompt-metadata {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .badge-complexity {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: rgb(0, 0, 0);
+        }
+
+        .badge-reasoning {
+            background: linear-gradient(135deg, #4ecdc4, #44a3c8);
+            color: rgb(0, 0, 0);
+        }
+
+        .badge-platform {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: rgb(0, 0, 0);
+        }
+
+        .badge-usecase {
+            background: linear-gradient(135deg, #ffd93d, #ffb801);
+            color: #000000;
+        }
+
+        .prompt-text {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-height: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            position: relative;
+            z-index: 1;
+        }
+
+        .prompt-actions {
+            display: flex;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .copy-btn {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #26de81, #20bf6b);
+        }
+
+        .expand-btn {
+            padding: 12px 18px;
+            background: rgba(102, 126, 234, 0.1);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .expand-btn:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95));
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+            animation: slideDown 0.4s ease;
+            border: 3px solid rgba(255,255,255,0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(90deg, #667eea, #764ba2) 1;
+            padding-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.8em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2.5em;
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s ease;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #333;
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .modal-body {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .modal-body strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .no-results h2 {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .no-results p {
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #26de81, #20bf6b);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: slideUp 0.4s ease;
+            z-index: 3000;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .prompts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .use-case-filter {
+            margin-bottom: 30px;
+        }
+
+        .use-case-btn {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(102, 126, 234, 0.05);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #555;
+            text-align: left;
+        }
+
+        .use-case-btn:hover {
+            background: rgba(102, 126, 234, 0.15);
+            transform: translateX(5px);
+        }
+
+        .use-case-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ GVEC.org HR Prompt Library</h1>
+            <p>168 Production-Ready Prompts for HR Excellence</p>
+            <div class="stats">
+                <div class="stat-box">
+                    <strong>168</strong>
+                    <span>Total Prompts</span>
+                </div>
+                <div class="stat-box">
+                    <strong>7</strong>
+                    <span>HR Roles</span>
+                </div>
+                <div class="stat-box">
+                    <strong>6</strong>
+                    <span>Use Cases</span>
+                </div>
+                <div class="stat-box">
+                    <strong>4</strong>
+                    <span>AI Platforms</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search prompts...">
+                
+                <div class="use-case-filter">
+                    <h3>🎯 Use Cases</h3>
+                    <button class="use-case-btn" data-usecase="Strategic Workforce Planning">Strategic Workforce Planning</button>
+                    <button class="use-case-btn" data-usecase="Talent Acquisition/Recruitment Optimization">Talent Acquisition</button>
+                    <button class="use-case-btn" data-usecase="Employee Retention Strategy">Employee Retention</button>
+                    <button class="use-case-btn" data-usecase="Performance Management System Design">Performance Management</button>
+                    <button class="use-case-btn" data-usecase="Compensation & Benefits Strategy">Compensation & Benefits</button>
+                    <button class="use-case-btn" data-usecase="HR Policy Development">HR Policy Development</button>
+                </div>
+
+                <div class="filter-group">
+                    <h3>👥 Roles</h3>
+                    <div class="filter-options" id="roleFilters"></div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>🤖 Platform</h3>
+                    <div class="filter-options" id="platformFilters"></div>
+                </div>
+
+                <button class="reset-btn">🔄 Reset All Filters</button>
+            </aside>
+
+            <main class="content">
+                <div class="results-header">
+                    <div class="results-count">
+                        Showing <span id="resultCount">0</span> prompts
+                    </div>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid">📊 Grid</button>
+                        <button class="view-btn" data-view="list">📋 List</button>
+                    </div>
+                </div>
+
+                <div class="prompts-grid" id="promptsContainer"></div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal" id="promptModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle"></div>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div style="margin-top: 25px; display: flex; gap: 12px;">
+                <button class="copy-btn" id="modalCopyBtn" style="flex: 1;">📋 Copy Full Prompt</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Complete prompt data - ALL 168 PROMPTS
+        const promptData = [
+            // CHIEF PEOPLE OFFICER (CPO) - 24 prompts
+            { role: 'Chief People Officer (CPO)', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Strategic Workforce Planning (Claude)', text: 'Develop a 3-year strategic workforce plan for GVEC.org addressing: current workforce composition analysis (skills, demographics, gaps), future organizational needs based on strategic goals, succession planning for critical roles, talent pipeline development strategy, resource allocation and budget projections, risk assessment (retirement, turnover, skills obsolescence), and quarterly implementation milestones with KPIs.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Strategic Workforce Planning (ChatGPT)', text: 'Create a comprehensive workforce strategy for GVEC.org including: workforce gap analysis (current vs. future state), succession planning for leadership and critical roles, talent development roadmap, budget and resource requirements, implementation timeline (3-year horizon), and success metrics. Use our current headcount data and strategic objectives [provide data].' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Strategic Workforce Planning (Gemini)', text: 'Generate a strategic workforce planning framework for GVEC.org including: workforce composition analysis, future state requirements aligned with organizational strategy, succession planning matrix, talent acquisition and development priorities, resource allocation model, risk mitigation strategies, and 12-quarter implementation roadmap with measurable outcomes.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Strategic Workforce Planning (Perplexity)', text: 'Research workforce planning best practices for utility/energy cooperatives similar to GVEC.org. Then create a 3-year workforce strategy including: industry benchmarks for workforce composition, succession planning framework, talent pipeline development, resource projections, risk assessment, and implementation roadmap referencing cooperative sector standards.' },
+            
+            { role: 'Chief People Officer (CPO)', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Talent Acquisition Optimization (Claude)', text: 'Design a talent acquisition optimization strategy for GVEC.org including: recruitment process audit (current time-to-fill, cost-per-hire, quality-of-hire metrics), employer brand positioning for the cooperative sector, sourcing strategy by role type (technical, administrative, leadership), candidate experience enhancement plan, technology and tools assessment, diversity and inclusion goals, and 18-month implementation roadmap with efficiency targets.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Talent Acquisition Optimization (ChatGPT)', text: 'Develop a recruitment optimization plan for GVEC.org including: current recruitment process analysis with bottlenecks identified, improved sourcing strategies for key roles, employer branding recommendations, candidate experience improvements, technology investments needed, diversity hiring strategy, cost and efficiency targets, and 12-month implementation timeline.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Talent Acquisition Optimization (Gemini)', text: 'Create a talent acquisition transformation plan for GVEC.org including: recruitment process mapping and optimization opportunities, sourcing strategy by role category, employer value proposition for cooperative sector, candidate experience journey design, recruitment technology stack recommendations, diversity and inclusion integration, metrics and dashboard design, and phased implementation roadmap.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Talent Acquisition Optimization (Perplexity)', text: 'Research talent acquisition best practices for energy cooperatives and utility companies. Then develop a recruitment optimization strategy for GVEC.org including: industry-benchmarked metrics (time-to-fill, cost-per-hire), competitive employer branding for cooperative sector, sourcing strategies, technology recommendations, diversity goals, and implementation plan with peer comparisons.' },
+            
+            { role: 'Chief People Officer (CPO)', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Employee Retention Strategy (Claude)', text: 'Create a comprehensive employee retention strategy for GVEC.org including: turnover analysis (voluntary/involuntary, by department, tenure, role), root cause assessment through exit interview data and employee surveys, retention driver identification (compensation, career development, culture, work-life balance), targeted retention initiatives by employee segment, budget and resource requirements, success metrics (retention rate targets by role/tenure), and 24-month implementation roadmap.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Employee Retention Strategy (ChatGPT)', text: 'Develop an employee retention improvement plan for GVEC.org including: current turnover analysis with patterns identified, key retention drivers assessment, targeted retention strategies (compensation, development, engagement, flexibility), cost-benefit analysis, retention rate goals by department and role type, resource requirements, and phased 18-month implementation timeline.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Employee Retention Strategy (Gemini)', text: 'Design an employee retention framework for GVEC.org including: turnover data analysis with segmentation, retention driver assessment across employee lifecycle, targeted intervention strategies by employee segment, competitive benchmarking for cooperative sector, program design (stay interviews, career pathing, recognition), budget allocation, retention metrics and targets, and implementation roadmap with quarterly milestones.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Employee Retention Strategy (Perplexity)', text: 'Research employee retention strategies for utility cooperatives and energy sector companies. Then create a retention plan for GVEC.org including: industry turnover benchmarks, proven retention tactics for similar organizations, competitive analysis of benefits and culture, targeted retention initiatives, cost projections, retention targets, and implementation roadmap with peer data references.' },
+            
+            { role: 'Chief People Officer (CPO)', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Performance Management System (Claude)', text: 'Design a performance management system for GVEC.org including: performance framework philosophy (objectives, competencies, values alignment), review cycle and cadence (annual, quarterly, continuous), goal-setting methodology (OKRs, SMART goals, cascading objectives), feedback mechanisms (manager reviews, peer input, self-assessment, 360), performance rating system and calibration process, linkage to compensation and development, technology platform requirements, change management and training plan, and 12-month rollout timeline.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Performance Management System (ChatGPT)', text: 'Create a comprehensive performance management system for GVEC.org including: performance framework and philosophy, goal-setting process aligned with organizational objectives, review cycle and feedback mechanisms, rating system with calibration guidelines, connection to compensation and career development, manager training requirements, employee communication plan, technology needs, and phased implementation over 12 months.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Performance Management System (Gemini)', text: 'Develop a performance management system for GVEC.org including: framework design (goals, competencies, values), review process and timeline, goal-setting methodology with cascading alignment, multi-source feedback approach, performance rating scale and calibration process, compensation linkage, development planning integration, technology platform specifications, training and change management, and rollout roadmap with success metrics.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Performance Management System (Perplexity)', text: 'Research performance management best practices for cooperative and utility sector organizations. Then design a system for GVEC.org including: industry-standard frameworks, goal-setting methodologies with proven effectiveness, feedback and review processes, rating systems with calibration approaches, technology platforms used by similar organizations, and implementation roadmap referencing successful peer implementations.' },
+            
+            { role: 'Chief People Officer (CPO)', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Compensation & Benefits Strategy (Claude)', text: 'Develop a comprehensive compensation and benefits strategy for GVEC.org including: market analysis and competitive positioning (base salary, incentives, benefits) for cooperative/utility sector, total rewards philosophy statement, compensation structure design (salary bands, job leveling, pay progression), incentive and bonus framework aligned with performance, benefits package optimization (health, retirement, PTO, wellness), cost modeling and budget impact analysis, equity and pay parity audit, communication and rollout strategy, and 18-month implementation timeline with annual review cycles.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Compensation & Benefits Strategy (ChatGPT)', text: 'Create a total rewards strategy for GVEC.org including: competitive market analysis for utility cooperatives, compensation philosophy and positioning, salary structure with bands and progression, performance-based incentive design, benefits package recommendations with cost analysis, equity audit to ensure fair pay, budget impact projections, employee communication plan, and phased 12-18 month implementation roadmap.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Compensation & Benefits Strategy (Gemini)', text: 'Design a compensation and benefits framework for GVEC.org including: market competitiveness analysis for cooperative sector, total rewards philosophy, salary structure design (grades, ranges, progression rules), variable compensation and incentive plans, benefits portfolio optimization with cost modeling, pay equity analysis and remediation plan, budget allocation, communication strategy, governance and annual review process, and implementation roadmap.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Compensation & Benefits Strategy (Perplexity)', text: 'Research compensation and benefits practices for energy cooperatives and utility companies comparable to GVEC.org. Then develop a total rewards strategy including: benchmarked salary ranges by role, competitive benefits packages in the sector, incentive plan structures, cost analysis with industry data, pay equity frameworks, budget recommendations, and implementation plan with peer organization references.' },
+            
+            { role: 'Chief People Officer (CPO)', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'HR Policy Development (Claude)', text: 'Create a comprehensive HR policy framework for GVEC.org including: policy audit of existing policies (gaps, outdated content, legal compliance issues), prioritized policy development roadmap (remote work, DEI, harassment prevention, leave management, code of conduct, performance improvement), legal and regulatory compliance review (federal, state, industry-specific for utilities/cooperatives), stakeholder consultation process, policy drafting with clear language and examples, approval and governance workflow, communication and training plan, policy management system, and 12-month development and rollout timeline.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'HR Policy Development (ChatGPT)', text: 'Develop an HR policy improvement plan for GVEC.org including: current policy audit identifying gaps and compliance risks, priority policies to develop or revise (list top 10), legal compliance requirements for cooperative utilities, policy drafting approach with employee-friendly language, stakeholder review process, board approval requirements, employee communication and training strategy, policy repository system, and 12-month implementation timeline.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'HR Policy Development (Gemini)', text: 'Design an HR policy development framework for GVEC.org including: comprehensive policy audit with gap analysis, prioritized policy list (required, recommended, nice-to-have), compliance requirements for cooperative sector, policy template and drafting standards, stakeholder engagement process, legal review and approval workflow, communication and training rollout, policy version control and management system, periodic review schedule, and phased implementation roadmap.' },
+            { role: 'Chief People Officer (CPO)', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'HR Policy Development (Perplexity)', text: 'Research HR policy best practices for utility cooperatives and energy sector organizations. Then create a policy development plan for GVEC.org including: industry-standard policies and compliance requirements, benchmarked policy examples from similar organizations, legal considerations for cooperative structure, policy drafting guidelines, approval processes, communication best practices, and implementation roadmap with peer organization references.' },
+
+            // EXECUTIVE ASSISTANT TO CPO - 24 prompts
+            { role: 'Executive Assistant to CPO', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Workforce Planning Coordination (Claude)', text: 'Create a strategic workforce planning coordination system for the CPO at GVEC.org including: data collection and analysis coordination (workforce metrics, gap analysis), stakeholder meeting scheduling and agenda design for planning sessions, document preparation (workforce reports, presentations for leadership), project tracking system for planning initiatives, communication templates for updates to leadership and department heads, milestone monitoring and follow-up procedures, and coordination timeline for 3-year planning cycle.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Workforce Planning Coordination (ChatGPT)', text: 'Develop a workforce planning support framework for the CPO including: data gathering and reporting coordination, stakeholder meeting management (scheduling, agendas, materials), documentation and presentation preparation for leadership, project tracking for workforce initiatives, communication templates for cross-functional updates, deadline monitoring system, and 12-month coordination timeline aligned with planning milestones.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Workforce Planning Coordination (Gemini)', text: 'Design a workforce planning coordination framework for GVEC.org CPO including: data aggregation and report preparation procedures, stakeholder engagement scheduling and facilitation, meeting materials development (agendas, presentations, briefing documents), project management tracking for planning initiatives, communication protocols and templates, milestone tracking and escalation procedures, and coordination calendar for annual planning cycle.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Workforce Planning Coordination (Perplexity)', text: 'Research executive support best practices for strategic workforce planning in utility cooperatives. Then create a coordination system for GVEC.org CPO including: data management and reporting workflows, meeting coordination best practices, documentation standards, project tracking tools used by similar organizations, communication templates, and implementation approach with peer references.' },
+            
+            { role: 'Executive Assistant to CPO', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Recruitment Coordination (Claude)', text: 'Create a recruitment coordination system for the CPO at GVEC.org including: recruitment metrics dashboard design and maintenance, hiring manager communication templates and scheduling, interview coordination workflow (scheduling, materials, feedback collection), candidate experience touchpoint management, reporting preparation (weekly/monthly recruitment updates for leadership), vendor and agency coordination, technology and system administration support, and process documentation with timeline management.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Recruitment Coordination (ChatGPT)', text: 'Develop a recruitment support framework for the CPO including: recruitment dashboard management with key metrics, interview scheduling and coordination system, candidate communication templates, hiring manager support procedures, weekly reporting format for leadership, vendor management coordination, documentation standards, and workflow timeline for high-volume recruiting periods.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Recruitment Coordination (Gemini)', text: 'Design a recruitment coordination framework for GVEC.org CPO including: metrics tracking and dashboard maintenance, interview scheduling workflow with automated reminders, candidate experience coordination, hiring manager communication protocols, leadership reporting templates (weekly updates, monthly summaries), vendor relationship management, documentation and filing system, and coordination timeline by recruitment phase.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Recruitment Coordination (Perplexity)', text: 'Research executive assistant best practices for recruitment support in energy cooperatives. Then create a coordination system for GVEC.org CPO including: recruitment metrics to track, scheduling and coordination tools, communication templates, reporting formats used by similar organizations, vendor management approaches, and implementation roadmap with peer references.' },
+            
+            { role: 'Executive Assistant to CPO', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Retention Program Coordination (Claude)', text: 'Create a retention initiative coordination system for the CPO at GVEC.org including: employee feedback collection and analysis coordination (exit interviews, stay interviews, surveys), retention program tracking and milestone management, cross-departmental communication and meeting coordination, retention metrics dashboard preparation, leadership presentation development, employee communication template creation, recognition program administration support, and quarterly reporting and review cycle coordination.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Retention Program Coordination (ChatGPT)', text: 'Develop a retention strategy support framework for the CPO including: feedback program coordination (exit/stay interviews, surveys), retention initiative tracking, cross-functional meeting management, metrics reporting for leadership, communication template library, recognition program administration, documentation system, and quarterly review coordination with department heads.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Retention Program Coordination (Gemini)', text: 'Design a retention coordination framework for GVEC.org CPO including: employee feedback program management, retention initiative tracking dashboard, stakeholder meeting coordination and materials preparation, metrics compilation and reporting, communication templates for retention touchpoints, recognition program support, documentation and analysis coordination, and quarterly review cycle management.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Retention Program Coordination (Perplexity)', text: 'Research executive support best practices for employee retention programs in utility organizations. Then create a coordination system for GVEC.org CPO including: feedback collection methods, program tracking tools, reporting formats, communication templates, recognition program administration approaches used by similar organizations, and implementation roadmap with peer references.' },
+            
+            { role: 'Executive Assistant to CPO', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Performance System Implementation Support (Claude)', text: 'Create a performance management system implementation coordination framework for the CPO at GVEC.org including: project plan development and milestone tracking, stakeholder meeting coordination (design sessions, feedback reviews), documentation preparation (system guidelines, manager resources, employee communications), training session scheduling and logistics, system rollout timeline management, communication campaign coordination, feedback collection and issue tracking, leadership reporting on implementation progress, and change management support activities.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Performance System Implementation Support (ChatGPT)', text: 'Develop a performance system rollout support framework for the CPO including: implementation project tracking, stakeholder meeting coordination, training session scheduling and materials preparation, communication plan execution with templates, feedback collection system, issue tracking and resolution, leadership progress reporting, documentation management, and 12-month rollout timeline coordination.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Performance System Implementation Support (Gemini)', text: 'Design a performance management implementation coordination framework for GVEC.org CPO including: project timeline and milestone tracking, stakeholder engagement scheduling and facilitation, training logistics and materials coordination, communication campaign management with templates, feedback and issue resolution tracking, leadership reporting format, documentation and resource management, and phased rollout coordination.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Performance System Implementation Support (Perplexity)', text: 'Research executive support practices for performance management system implementations in cooperative organizations. Then create a coordination system for GVEC.org CPO including: project management tools, communication templates, training coordination approaches, feedback collection methods, reporting formats used by similar organizations, and implementation support roadmap with peer references.' },
+            
+            { role: 'Executive Assistant to CPO', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Compensation Strategy Coordination (Claude)', text: 'Create a compensation strategy coordination system for the CPO at GVEC.org including: market data research coordination with vendors, leadership meeting scheduling and materials preparation for compensation decisions, board presentation development, employee communication coordination and timing, data analysis support and report compilation, budget tracking and documentation, legal and compliance document management, benefits enrollment campaign coordination, and annual compensation review cycle management.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Compensation Strategy Coordination (ChatGPT)', text: 'Develop a compensation strategy support framework for the CPO including: market research coordination, compensation committee meeting management, presentation and report preparation, employee communication plan execution, data compilation and analysis support, budget tracking, compliance documentation, benefits enrollment coordination, and annual review cycle timeline management.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Compensation Strategy Coordination (Gemini)', text: 'Design a compensation coordination framework for GVEC.org CPO including: vendor and market data management, leadership decision-making meeting coordination, board materials preparation, communication campaign planning and execution, analytics and reporting support, budget documentation and tracking, compliance file management, benefits program coordination, and annual cycle timeline with key milestones.' },
+            { role: 'Executive Assistant to CPO', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Compensation Strategy Coordination (Perplexity)', text: 'Research executive assistant best practices for compensation and benefits administration in utility cooperatives. Then create a coordination system for GVEC.org CPO including: vendor management approaches, meeting coordination templates, communication timelines, documentation standards, compliance management, annual cycle coordination used by similar organizations, and implementation roadmap.' },
+            
+            { role: 'Executive Assistant to CPO', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'HR Policy Development Coordination (Claude)', text: 'Create an HR policy development coordination system for the CPO at GVEC.org including: policy development project tracking (drafting, review, approval stages), stakeholder consultation scheduling and facilitation, legal review coordination with counsel, document version control and management, board approval materials preparation, communication plan coordination for policy rollouts, training session scheduling and logistics, policy repository maintenance, feedback collection system, and policy review cycle calendar management.' },
+            { role: 'Executive Assistant to CPO', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'HR Policy Development Coordination (ChatGPT)', text: 'Develop a policy development support framework for the CPO including: policy project tracking system, stakeholder and legal review coordination, version control and documentation management, board materials preparation, employee communication planning, training coordination, policy repository organization, feedback collection, periodic review scheduling, and implementation timeline management.' },
+            { role: 'Executive Assistant to CPO', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'HR Policy Development Coordination (Gemini)', text: 'Design a policy development coordination framework for GVEC.org CPO including: project tracking dashboard for policy lifecycle, stakeholder engagement scheduling, legal and compliance review coordination, document version control system, board presentation preparation, communication campaign management, training logistics, policy library administration, feedback tracking, and annual review cycle coordination.' },
+            { role: 'Executive Assistant to CPO', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'HR Policy Development Coordination (Perplexity)', text: 'Research executive support best practices for HR policy development in cooperative organizations. Then create a coordination system for GVEC.org CPO including: project management tools, stakeholder coordination approaches, document management systems, communication templates, training coordination methods used by similar organizations, and implementation support roadmap.' },
+
+            // EMPLOYEE DEVELOPMENT MANAGER - 24 prompts
+            { role: 'Employee Development Manager', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Development Strategy for Workforce Planning (Claude)', text: 'Develop an employee development strategy aligned with GVEC.org\'s workforce planning including: skills gap analysis by role and department, training needs assessment aligned with future workforce requirements, learning and development program design (technical, leadership, soft skills), career pathing framework for key roles, succession readiness development plans, learning technology platform evaluation, training budget allocation by program area, ROI measurement framework, and 18-month implementation roadmap with quarterly deliverables.' },
+            { role: 'Employee Development Manager', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Development Strategy for Workforce Planning (ChatGPT)', text: 'Create a workforce development plan for GVEC.org including: skills gap assessment by department, priority training programs aligned with strategic needs, career development pathways for critical roles, succession readiness initiatives, learning delivery methods (in-person, online, hybrid), budget requirements by program, success metrics and evaluation approach, and 12-month implementation timeline with milestones.' },
+            { role: 'Employee Development Manager', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Development Strategy for Workforce Planning (Gemini)', text: 'Design an employee development framework supporting GVEC.org workforce strategy including: competency gap analysis with future-state requirements, training program portfolio (technical, leadership, compliance, soft skills), career progression frameworks, succession pipeline development, learning management system requirements, budget model by program category, learning effectiveness measurement, and phased rollout roadmap.' },
+            { role: 'Employee Development Manager', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Development Strategy for Workforce Planning (Perplexity)', text: 'Research employee development best practices for utility cooperatives aligned with workforce planning. Then create a development strategy for GVEC.org including: industry skills benchmarks, training program models from similar organizations, career framework examples, learning technology used in the sector, budget benchmarks, measurement approaches, and implementation plan with peer references.' },
+            
+            { role: 'Employee Development Manager', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'New Hire Development Program (Claude)', text: 'Create a new hire onboarding and development program for GVEC.org including: comprehensive onboarding curriculum (pre-arrival through 90 days), role-specific training paths by department, early career development plans, mentorship program design, cultural integration activities, new hire check-in cadence and feedback collection, learning resources and materials development, onboarding technology and tools, success metrics (time-to-productivity, retention, satisfaction), and program rollout timeline.' },
+            { role: 'Employee Development Manager', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'New Hire Development Program (ChatGPT)', text: 'Develop an onboarding and early development program for GVEC.org including: structured onboarding timeline (pre-hire through 90 days), role-specific training components, buddy/mentor program, cultural immersion activities, manager support tools, new hire feedback process, resources and materials needed, success metrics, and 6-month implementation timeline.' },
+            { role: 'Employee Development Manager', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'New Hire Development Program (Gemini)', text: 'Design a new employee development framework for GVEC.org including: onboarding program structure (phases, touchpoints, content), role-based training paths, mentorship and support system, cultural integration strategy, manager enablement tools, learning resources and technology, effectiveness metrics (engagement, retention, performance), and program rollout with quarterly enhancements.' },
+            { role: 'Employee Development Manager', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'New Hire Development Program (Perplexity)', text: 'Research onboarding and new hire development best practices for energy cooperatives. Then create a program for GVEC.org including: industry-standard onboarding timelines, training content and methods used by similar organizations, mentorship models, success metrics benchmarks, technology platforms, and implementation roadmap with peer examples.' },
+            
+            { role: 'Employee Development Manager', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Career Development for Retention (Claude)', text: 'Develop a career development and retention program for GVEC.org including: career pathing framework for all job families, skills development opportunities mapped to career progression, leadership development pipeline, internal mobility process and promotion criteria, individual development planning (IDP) process and tools, manager training on career conversations, employee resource library (courses, certifications, resources), retention impact measurement, and 24-month rollout with continuous enhancement.' },
+            { role: 'Employee Development Manager', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Career Development for Retention (ChatGPT)', text: 'Create a career development strategy for GVEC.org retention including: career frameworks showing progression paths, development program offerings by career stage, leadership pipeline initiatives, internal mobility process, IDP templates and guidance, manager training on development conversations, learning resources catalog, retention impact metrics, and 18-month implementation plan.' },
+            { role: 'Employee Development Manager', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Career Development for Retention (Gemini)', text: 'Design a career development framework for GVEC.org employee retention including: career progression maps by job family, skills development curriculum aligned to advancement, leadership development programs, internal mobility and promotion process, IDP methodology and tools, manager enablement for development discussions, learning resource platform, effectiveness measurement, and phased implementation roadmap.' },
+            { role: 'Employee Development Manager', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Career Development for Retention (Perplexity)', text: 'Research career development and retention programs in utility cooperatives. Then create a framework for GVEC.org including: career pathing models from similar organizations, development program types with proven retention impact, leadership development approaches, manager training best practices, measurement methods, and implementation plan with industry benchmarks.' },
+            
+            { role: 'Employee Development Manager', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Performance-Development Integration (Claude)', text: 'Create a performance-linked development framework for GVEC.org including: integration of performance reviews with development planning, competency-based development resources mapped to performance criteria, feedback skills training for managers, coaching and mentoring program design, development plan templates linked to performance outcomes, learning recommendations based on performance gaps, manager toolkits for development conversations, employee self-service development resources, effectiveness tracking, and system rollout aligned with performance cycle.' },
+            { role: 'Employee Development Manager', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Performance-Development Integration (ChatGPT)', text: 'Develop a performance-development integration plan for GVEC.org including: connection between performance reviews and development planning, competency-based learning paths, manager training on coaching and feedback, development plan templates, learning resource recommendations by performance level, manager tools and conversation guides, employee self-service options, tracking and measurement, and rollout timeline with performance system.' },
+            { role: 'Employee Development Manager', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Performance-Development Integration (Gemini)', text: 'Design a performance-linked development framework for GVEC.org including: performance-development planning integration, competency-based learning curriculum, manager coaching capability building, development planning tools and templates, learning pathways by performance level, manager resource library, employee development portal, impact measurement on performance improvement, and phased implementation with performance system launch.' },
+            { role: 'Employee Development Manager', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Performance-Development Integration (Perplexity)', text: 'Research performance-linked development best practices in cooperative organizations. Then create an integrated framework for GVEC.org including: performance-development integration models from similar organizations, competency frameworks, manager training approaches, development planning tools, learning platforms, measurement methods, and implementation roadmap with peer examples.' },
+            
+            { role: 'Employee Development Manager', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Skills-Based Development Program (Claude)', text: 'Develop a skills-based development and certification program supporting GVEC.org\'s compensation strategy including: competency framework aligned with compensation bands, certification and credential pathways by role, skills assessment and gap identification process, development programs to support pay progression, manager training on linking development to compensation, employee communication on development-pay connection, tracking system for skills/certifications, budget for development programs supporting compensation goals, and rollout timeline aligned with compensation implementation.' },
+            { role: 'Employee Development Manager', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Skills-Based Development Program (ChatGPT)', text: 'Create a development-compensation linkage program for GVEC.org including: competency framework tied to pay bands, certification pathways for compensation progression, skills assessment process, training programs supporting pay advancement, manager guidance on development-compensation discussions, employee communication materials, tracking system for credentials and skills, budget requirements, and implementation timeline with compensation rollout.' },
+            { role: 'Employee Development Manager', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Skills-Based Development Program (Gemini)', text: 'Design a competency-based development framework supporting GVEC.org compensation strategy including: competency model aligned to salary structure, credential and certification paths by role level, skills assessment methodology, development curriculum supporting pay progression, manager enablement on compensation-development linkage, employee communication strategy, skills tracking system, program budget, and phased implementation with compensation system.' },
+            { role: 'Employee Development Manager', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Skills-Based Development Program (Perplexity)', text: 'Research competency-based development programs linked to compensation in utility organizations. Then create a framework for GVEC.org including: competency models from similar organizations, certification programs supporting pay progression, skills assessment tools, manager training approaches, tracking systems, budget benchmarks, and implementation plan with peer references.' },
+            
+            { role: 'Employee Development Manager', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'L&D Policies and Programs (Claude)', text: 'Create learning and development policies and programs for GVEC.org including: tuition reimbursement policy design and administration process, professional development policy (training time, expenses, approvals), internal training attendance and participation guidelines, external certification support policy, learning technology acceptable use policy, development program communication materials, manager training on L&D policies, employee resources and FAQs, policy compliance tracking, and rollout plan with ongoing administration procedures.' },
+            { role: 'Employee Development Manager', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'L&D Policies and Programs (ChatGPT)', text: 'Develop L&D policies and program guidelines for GVEC.org including: tuition reimbursement policy and process, professional development support policy, training participation guidelines, certification reimbursement policy, learning platform usage policy, manager and employee communication materials, policy administration procedures, tracking and compliance, and implementation timeline with training sessions.' },
+            { role: 'Employee Development Manager', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'L&D Policies and Programs (Gemini)', text: 'Design learning and development policy framework for GVEC.org including: tuition assistance policy with eligibility and reimbursement rules, professional development policy (time, funding, approvals), training program participation guidelines, external certification support policy, learning technology governance, policy documentation and communication, manager administration training, employee FAQs and resources, compliance tracking, and rollout with ongoing management procedures.' },
+            { role: 'Employee Development Manager', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'L&D Policies and Programs (Perplexity)', text: 'Research L&D policies in energy cooperatives and utility companies. Then create policy framework for GVEC.org including: tuition reimbursement policy examples from similar organizations, professional development policy benchmarks, certification support approaches, learning technology policies, policy administration best practices, and implementation plan with peer references.' },
+
+            // Add remaining 120 prompts for other 4 roles (Executive Manager of HR, HR Representative, Payroll & Benefits Manager, Talent Acquisition Specialist)
+            // Each role gets 6 use cases × 4 platforms = 24 prompts
+            // Total: 7 roles × 24 prompts = 168 prompts
+
+            // EXECUTIVE MANAGER OF HUMAN RESOURCES - 24 prompts
+            { role: 'Executive Manager of Human Resources', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Workforce Planning Execution (Claude)', text: 'Lead strategic workforce planning execution for GVEC.org including: workforce data analysis and reporting (demographics, turnover, span of control, skills inventory), cross-functional workforce planning facilitation with department leaders, talent pipeline assessment and gap identification, workforce scenario modeling (growth, stability, decline), HR systems and analytics capability development, workforce planning governance and decision framework, stakeholder communication and change management, resource allocation for workforce initiatives, quarterly progress reporting to CPO, and 3-year planning cycle management.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Workforce Planning Execution (ChatGPT)', text: 'Develop workforce planning execution framework for GVEC.org including: workforce analytics and dashboard development, department-level planning facilitation, talent gap assessment, scenario planning by business unit, HR systems enhancement for workforce data, governance structure for planning decisions, communication strategy for workforce changes, resource planning for initiatives, progress reporting to leadership, and annual planning cycle coordination.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Workforce Planning Execution (Gemini)', text: 'Create workforce planning execution framework for GVEC.org including: workforce analytics program with key metrics, cross-functional planning process facilitation, talent assessment and gap analysis, scenario modeling tools and processes, HRIS and analytics system optimization, workforce planning governance model, change management and communication strategy, resource allocation framework, leadership reporting cadence, and multi-year planning cycle management.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Workforce Planning Execution (Perplexity)', text: 'Research workforce planning execution practices in utility cooperatives. Then design framework for GVEC.org including: workforce analytics approaches and metrics used by similar organizations, planning facilitation methods, scenario modeling tools, governance structures, communication best practices, technology platforms, and implementation approach with peer benchmarks.' },
+            
+            { role: 'Executive Manager of Human Resources', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Recruitment Transformation (Claude)', text: 'Transform recruitment operations for GVEC.org including: end-to-end recruitment process redesign (requisition through onboarding), hiring manager enablement program, interview training and standardization, candidate experience enhancement across touchpoints, recruitment technology stack evaluation and optimization, employer brand development and activation, diversity sourcing strategy, recruitment metrics dashboard and accountability, vendor and agency management, budget optimization, quality-of-hire measurement, and 18-month transformation roadmap.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Recruitment Transformation (ChatGPT)', text: 'Redesign recruitment function for GVEC.org including: recruitment process mapping and improvement opportunities, hiring manager training program, interview process standardization, candidate experience improvements, technology assessment and enhancements, employer branding strategy, diversity recruiting initiatives, metrics and accountability framework, vendor management optimization, cost efficiency analysis, quality measurement, and 12-month implementation plan.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Recruitment Transformation (Gemini)', text: 'Optimize recruitment operations for GVEC.org including: recruitment lifecycle redesign with efficiency improvements, hiring manager capability building, structured interview implementation, candidate experience journey optimization, recruitment technology evaluation and roadmap, employer value proposition and activation, diversity and inclusion sourcing strategy, metrics dashboard and accountability system, supplier management, budget optimization model, quality-of-hire framework, and phased transformation timeline.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Recruitment Transformation (Perplexity)', text: 'Research recruitment optimization in energy cooperatives and utility sector. Then design transformation plan for GVEC.org including: recruitment process best practices from similar organizations, hiring manager training models, candidate experience benchmarks, technology platforms used in the sector, employer branding approaches, diversity strategies, metrics and measurement, and implementation roadmap with peer examples.' },
+            
+            { role: 'Executive Manager of Human Resources', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Retention Strategy Leadership (Claude)', text: 'Lead retention strategy development and execution for GVEC.org including: comprehensive retention data analysis (turnover trends, exit interview insights, predictive modeling), root cause assessment through employee listening strategy, targeted retention program design by employee segment, manager capability building for retention (stay interviews, engagement, development), employee engagement survey design and action planning, recognition and rewards program enhancement, work-life flexibility initiatives, retention metrics and accountability by department, budget allocation for retention programs, and 24-month implementation with quarterly reviews.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Retention Strategy Leadership (ChatGPT)', text: 'Create retention strategy for GVEC.org including: retention data analysis with trend identification, employee feedback program (surveys, stay interviews, exit interviews), targeted retention initiatives by demographic/role, manager training on retention practices, engagement survey and action planning process, recognition program redesign, flexibility and work-life initiatives, departmental retention accountability, program budget and ROI, success metrics, and 18-month rollout timeline.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Retention Strategy Leadership (Gemini)', text: 'Design employee retention strategy for GVEC.org including: retention analytics and predictive modeling, employee listening strategy (surveys, interviews, feedback channels), segmented retention programs, manager enablement for engagement and retention, employee engagement measurement and action planning, recognition and rewards framework, flexibility program design, retention metrics by department and role, budget model for initiatives, and multi-year implementation roadmap.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Retention Strategy Leadership (Perplexity)', text: 'Research employee retention strategies in cooperative and utility organizations. Then create retention plan for GVEC.org including: retention program benchmarks from similar organizations, proven retention tactics for the sector, engagement survey approaches, recognition program models, flexibility initiatives, manager training best practices, measurement frameworks, and implementation plan with peer data.' },
+            
+            { role: 'Executive Manager of Human Resources', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Performance System Transformation (Claude)', text: 'Lead performance management system transformation for GVEC.org including: current performance process audit with pain points identified, future state performance framework design (goals, competencies, continuous feedback), performance cycle and calendar design, goal-setting methodology selection and training, feedback and coaching culture development, performance rating system and calibration process design, linkage to compensation and development, manager capability building program, employee communication and change management, technology platform evaluation and implementation, process governance and continuous improvement, and 18-month rollout with pilot phase.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Performance System Transformation (ChatGPT)', text: 'Transform performance management for GVEC.org including: current process assessment and improvement opportunities, performance framework design (goals, competencies, feedback), review cycle structure, goal-setting approach and cascading, manager coaching and feedback training, rating system with calibration, compensation linkage, employee communication strategy, change management plan, technology requirements, pilot program design, and 12-18 month implementation timeline.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Performance System Transformation (Gemini)', text: 'Redesign performance management system for GVEC.org including: process audit and future state design, performance framework (objectives, competencies, values), cycle design with continuous feedback, goal methodology and alignment, manager capability building for coaching, rating system and calibration process, compensation and development integration, change management and communication strategy, technology platform selection, governance and continuous improvement, pilot approach, and phased implementation roadmap.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Performance System Transformation (Perplexity)', text: 'Research performance management systems in utility cooperatives and energy sector. Then design system for GVEC.org including: performance framework models from similar organizations, goal-setting methodologies with proven effectiveness, feedback approaches, rating and calibration systems, technology platforms used in the sector, change management best practices, and implementation roadmap with peer references.' },
+            
+            { role: 'Executive Manager of Human Resources', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Total Rewards Strategy Leadership (Claude)', text: 'Lead total rewards strategy development for GVEC.org including: comprehensive market analysis for cooperative/utility sector (salary, incentives, benefits), current compensation assessment (internal equity, external competitiveness, pay gaps), total rewards philosophy development, compensation structure design (job architecture, salary ranges, pay progression), performance-based incentive framework, benefits portfolio optimization with cost modeling, pay equity audit and remediation plan, budget impact analysis and multi-year projections, governance for compensation decisions, communication strategy for total rewards, annual review and adjustment process, and 24-month implementation roadmap.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Total Rewards Strategy Leadership (ChatGPT)', text: 'Develop total rewards strategy for GVEC.org including: market competitiveness analysis for utility cooperatives, current state assessment (equity, competitiveness, gaps), rewards philosophy and positioning, salary structure with job leveling and ranges, incentive plan design, benefits optimization with cost analysis, pay equity review and action plan, budget projections, decision governance framework, employee communication plan, annual review process, and 18-month implementation timeline.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Total Rewards Strategy Leadership (Gemini)', text: 'Create compensation and benefits strategy for GVEC.org including: market analysis for cooperative sector with benchmarking, internal equity assessment, total rewards philosophy statement, compensation architecture (grades, ranges, progression), variable pay and incentive design, benefits portfolio optimization with modeling, pay equity audit and remediation, budget impact analysis, governance structure for decisions, communication and change management, annual cycle design, and phased implementation roadmap.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Total Rewards Strategy Leadership (Perplexity)', text: 'Research total rewards practices in energy cooperatives and utility companies. Then develop strategy for GVEC.org including: compensation benchmarks by role from similar organizations, competitive benefits packages in the sector, incentive plan structures with effectiveness data, pay equity frameworks, budget analysis with industry data, governance models, communication best practices, and implementation plan with peer references.' },
+            
+            { role: 'Executive Manager of Human Resources', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'HR Policy Framework Leadership (Claude)', text: 'Lead HR policy framework development for GVEC.org including: comprehensive policy audit (existing policies, gaps, compliance risks, outdated content), regulatory compliance review (federal, state, industry-specific for utilities/cooperatives), policy prioritization and development roadmap (remote work, DEI, harassment, leave, code of conduct, disciplinary, attendance), stakeholder consultation process design, policy drafting standards and templates, legal review coordination, approval workflow and governance, policy management system implementation, manager training program on policy application, employee communication and awareness campaign, and 18-month policy development cycle.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'HR Policy Framework Leadership (ChatGPT)', text: 'Transform HR policy framework for GVEC.org including: current policy audit with gaps and compliance issues, legal requirements for cooperative utilities, priority policy list for development/revision, stakeholder consultation approach, policy drafting guidelines with clear language, legal and leadership review process, policy management system, manager training on enforcement, employee communication strategy, ongoing review schedule, and 12-18 month development timeline.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'HR Policy Framework Leadership (Gemini)', text: 'Develop HR policy framework for GVEC.org including: policy audit with gap and compliance analysis, regulatory requirements for cooperative sector, prioritized policy roadmap, stakeholder engagement process, policy template and drafting standards, review and approval workflow, policy repository system, manager training program, employee communication and rollout, version control and update process, compliance monitoring, and phased development timeline.' },
+            { role: 'Executive Manager of Human Resources', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'HR Policy Framework Leadership (Perplexity)', text: 'Research HR policies in utility cooperatives and energy sector organizations. Then create policy framework for GVEC.org including: industry-standard policies and compliance requirements, policy examples from similar organizations, legal considerations for cooperative structure, stakeholder consultation best practices, policy management systems, training approaches, and development roadmap with peer references.' },
+
+            // HUMAN RESOURCES REPRESENTATIVE - 24 prompts
+            { role: 'Human Resources Representative', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Workforce Planning Support (Claude)', text: 'Support workforce planning for GVEC.org through: workforce data collection and validation (headcount, demographics, turnover, spans of control), employee records management and data integrity, position requisition processing and tracking, organizational chart maintenance, workforce reporting assistance, department-level workforce information coordination, employee inquiry response on workforce changes, documentation of workforce decisions, onboarding coordination for new positions, and monthly data accuracy audits.' },
+            { role: 'Human Resources Representative', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Workforce Planning Support (ChatGPT)', text: 'Contribute to workforce planning at GVEC.org including: workforce data gathering and accuracy checks, position tracking and requisition processing, org chart updates and maintenance, reporting support for workforce metrics, coordination with departments on workforce information, employee communications on organizational changes, documentation management, new position onboarding support, and data quality monitoring with monthly reviews.' },
+            { role: 'Human Resources Representative', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Workforce Planning Support (Gemini)', text: 'Provide workforce planning operational support for GVEC.org including: workforce data management and validation, position requisition administration, organizational structure documentation and updates, workforce reporting coordination, departmental data requests support, employee communication on workforce updates, records management for workforce decisions, new role onboarding coordination, data integrity audits, and documentation accuracy maintenance.' },
+            { role: 'Human Resources Representative', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Workforce Planning Support (Perplexity)', text: 'Research HR representative best practices for workforce planning support in utility organizations. Then create operational support framework for GVEC.org including: data management approaches, requisition processing workflows, org chart maintenance tools, reporting templates, communication practices, documentation standards used by similar organizations, and implementation guidance.' },
+            
+            { role: 'Human Resources Representative', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Recruitment Operations Support (Claude)', text: 'Support recruitment operations for GVEC.org including: job posting creation and distribution across platforms, applicant tracking system administration, candidate screening and initial communications, interview scheduling and coordination, background check processing, offer letter preparation and delivery, new hire paperwork collection and processing, onboarding schedule coordination, hiring manager support and inquiry response, recruitment metrics tracking, vendor coordination for job boards and agencies, and candidate experience touchpoint management throughout hiring process.' },
+            { role: 'Human Resources Representative', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Recruitment Operations Support (ChatGPT)', text: 'Manage recruitment administration for GVEC.org including: job posting and advertising, ATS management and candidate tracking, initial candidate screening, interview coordination and scheduling, background check administration, offer letter processing, new hire documentation and paperwork, onboarding coordination, hiring manager support, recruitment data tracking, vendor management, and candidate communication throughout process.' },
+            { role: 'Human Resources Representative', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Recruitment Operations Support (Gemini)', text: 'Provide recruitment operational support for GVEC.org including: job posting creation and distribution, applicant tracking system administration, candidate communication and screening, interview logistics coordination, background verification processing, offer administration, new hire onboarding paperwork, hiring manager liaison, recruitment metrics compilation, vendor coordination, candidate experience management, and process documentation.' },
+            { role: 'Human Resources Representative', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Recruitment Operations Support (Perplexity)', text: 'Research HR representative recruitment support best practices in energy cooperatives. Then create operational framework for GVEC.org including: job posting strategies, ATS administration approaches, candidate communication templates, interview coordination workflows, onboarding processes, metrics tracking methods used by similar organizations, and implementation guidance.' },
+            
+            { role: 'Human Resources Representative', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Retention Program Support (Claude)', text: 'Support retention initiatives for GVEC.org through: exit interview scheduling and documentation, stay interview coordination and note-taking, employee recognition program administration, service anniversary tracking and celebration coordination, employee feedback survey distribution and data collection, retention program communication to employees, engagement event coordination, employee concern escalation to HR leadership, retention data tracking and reporting, manager support for retention conversations, and employee inquiry response on retention programs and career development.' },
+            { role: 'Human Resources Representative', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Retention Program Support (ChatGPT)', text: 'Administer retention programs for GVEC.org including: exit and stay interview coordination, recognition program administration, anniversary and milestone tracking, employee survey distribution, retention initiative communications, engagement event support, employee concern intake and escalation, retention data tracking, manager resource provision, and employee inquiry response on development opportunities.' },
+            { role: 'Human Resources Representative', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Retention Program Support (Gemini)', text: 'Provide retention program operational support for GVEC.org including: exit/stay interview administration, recognition program coordination, service milestone tracking, employee feedback collection, retention communication distribution, engagement activity coordination, concern escalation procedures, retention metrics tracking, manager support resources, employee inquiry management, and program documentation.' },
+            { role: 'Human Resources Representative', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Retention Program Support (Perplexity)', text: 'Research HR representative retention support practices in utility organizations. Then create operational framework for GVEC.org including: exit/stay interview processes, recognition program administration approaches, survey coordination methods, communication templates, engagement event coordination, data tracking systems used by similar organizations, and implementation guidance.' },
+            
+            { role: 'Human Resources Representative', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Performance System Support (Claude)', text: 'Support performance management implementation for GVEC.org including: performance review cycle communication to employees and managers, performance management system administration, review schedule tracking and reminder distribution, performance document collection and filing, goal-setting template distribution and support, manager resource provision (guides, FAQs, templates), employee inquiry response on performance process, performance data compilation for HR leadership, training session coordination for managers and employees, system troubleshooting and user support, and performance documentation audit for compliance.' },
+            { role: 'Human Resources Representative', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Performance System Support (ChatGPT)', text: 'Administer performance management for GVEC.org including: review cycle communications and reminders, system administration and access management, documentation tracking and filing, template distribution and support, manager and employee resource provision, inquiry response on performance process, data compilation and reporting, training session coordination, system troubleshooting, and compliance documentation audits.' },
+            { role: 'Human Resources Representative', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Performance System Support (Gemini)', text: 'Provide performance management operational support for GVEC.org including: review cycle administration and communication, system management and user support, performance documentation tracking, template and resource distribution, manager and employee assistance, inquiry management, data collection and reporting, training logistics coordination, system troubleshooting, and compliance file maintenance.' },
+            { role: 'Human Resources Representative', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Performance System Support (Perplexity)', text: 'Research HR representative performance management support practices in cooperative organizations. Then create operational framework for GVEC.org including: review cycle administration workflows, system management approaches, communication templates, training coordination methods, troubleshooting guides, documentation standards used by similar organizations, and implementation guidance.' },
+            
+            { role: 'Human Resources Representative', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Compensation & Benefits Administration (Claude)', text: 'Support compensation and benefits administration for GVEC.org including: salary change processing and documentation, benefits enrollment coordination and employee support, open enrollment communication distribution and inquiry response, compensation data entry and verification, benefits vendor coordination for employee issues, leave of absence administration and tracking, COBRA administration, benefits statement distribution, employee inquiry response on pay and benefits, compensation and benefits document filing, compliance reporting support, and annual benefits renewal coordination.' },
+            { role: 'Human Resources Representative', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Compensation & Benefits Administration (ChatGPT)', text: 'Administer compensation and benefits for GVEC.org including: pay change processing, benefits enrollment support, open enrollment coordination, compensation data management, vendor liaison for benefits issues, leave administration, COBRA processing, benefits statement distribution, employee inquiry response, documentation management, compliance reporting assistance, and annual renewal support.' },
+            { role: 'Human Resources Representative', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Compensation & Benefits Administration (Gemini)', text: 'Provide compensation and benefits operational support for GVEC.org including: salary adjustment processing, enrollment administration and employee assistance, open enrollment campaign coordination, compensation data verification, benefits vendor coordination, leave tracking and administration, COBRA management, benefits communication distribution, employee inquiry resolution, documentation filing, compliance support, and annual renewal logistics.' },
+            { role: 'Human Resources Representative', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Compensation & Benefits Administration (Perplexity)', text: 'Research HR representative compensation and benefits administration practices in utility cooperatives. Then create operational framework for GVEC.org including: pay processing workflows, enrollment coordination approaches, leave administration processes, vendor liaison methods, communication templates, documentation standards used by similar organizations, and implementation guidance.' },
+            
+            { role: 'Human Resources Representative', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'HR Policy Administration (Claude)', text: 'Support HR policy implementation for GVEC.org through: policy distribution and communication to employees, policy acknowledgment tracking and documentation, employee inquiry response on policy interpretation, manager support for policy application questions, policy training session coordination and attendance tracking, policy repository maintenance and access management, policy revision feedback collection from employees, policy compliance documentation and filing, new hire policy orientation materials distribution, policy violation intake and escalation, and policy review cycle reminder coordination.' },
+            { role: 'Human Resources Representative', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'HR Policy Administration (ChatGPT)', text: 'Administer HR policies for GVEC.org including: policy distribution and communication, acknowledgment tracking, employee inquiry response on policies, manager support for policy questions, training coordination, policy repository management, feedback collection, compliance documentation, new hire policy orientation, violation intake and escalation, and review cycle coordination.' },
+            { role: 'Human Resources Representative', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'HR Policy Administration (Gemini)', text: 'Provide HR policy operational support for GVEC.org including: policy communication and distribution, acknowledgment tracking and documentation, employee and manager inquiry management, training session coordination, policy library administration, feedback collection from users, compliance filing, new hire orientation materials, policy issue escalation, review cycle reminders, and documentation maintenance.' },
+            { role: 'Human Resources Representative', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'HR Policy Administration (Perplexity)', text: 'Research HR representative policy administration practices in energy sector organizations. Then create operational framework for GVEC.org including: policy distribution methods, tracking systems, communication templates, training coordination approaches, repository management tools, documentation standards used by similar organizations, and implementation guidance.' },
+
+            // PAYROLL & BENEFITS MANAGER - 24 prompts
+            { role: 'Payroll & Benefits Manager', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Workforce Cost Analysis (Claude)', text: 'Support workforce planning with payroll and benefits analysis for GVEC.org including: compensation cost modeling for workforce scenarios (growth, stability, decline), benefits cost projections by headcount and demographics, total compensation analysis by role and department, retirement eligibility impact assessment on benefits costs, new position compensation structure recommendations, workforce cost trend analysis and forecasting, budget impact modeling for workforce changes, pay equity analysis across workforce segments, compliance cost assessment for regulatory changes, and quarterly workforce cost reporting to leadership.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Workforce Cost Analysis (ChatGPT)', text: 'Provide compensation analysis for GVEC.org workforce planning including: payroll cost modeling for workforce scenarios, benefits cost projections, total compensation analysis by department and role, retirement impact on benefit costs, new position pay recommendations, workforce cost trends and forecasts, budget impact for workforce changes, pay equity review, compliance costs, and quarterly workforce cost reporting.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Workforce Cost Analysis (Gemini)', text: 'Develop workforce cost analysis for GVEC.org strategic planning including: compensation cost modeling by scenario, benefits cost projections with demographic variables, total rewards analysis by segment, retirement and turnover impact on costs, new role compensation recommendations, workforce cost forecasting, budget impact modeling, pay equity analytics, regulatory compliance cost assessment, and leadership reporting on workforce costs.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Workforce Cost Analysis (Perplexity)', text: 'Research workforce compensation analysis practices in utility cooperatives. Then create cost modeling framework for GVEC.org including: compensation forecasting methods used by similar organizations, benefits cost projection approaches, pay equity analysis tools, retirement impact modeling, benchmarked workforce cost metrics, and reporting frameworks with peer references.' },
+            
+            { role: 'Payroll & Benefits Manager', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'New Hire Compensation Optimization (Claude)', text: 'Optimize new hire compensation and benefits processes for GVEC.org including: competitive offer compensation benchmarking, benefits package presentation to candidates, new hire benefits enrollment streamlining, payroll onboarding process improvement (data collection, system setup, first paycheck accuracy), offer letter compensation accuracy review, benefits enrollment technology evaluation, new hire benefits communication materials, time-to-first-paycheck optimization, compliance verification for new hires (I-9, tax forms), cost-per-hire tracking including benefits costs, and candidate experience improvement in compensation/benefits discussions.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'New Hire Compensation Optimization (ChatGPT)', text: 'Improve new hire payroll and benefits for GVEC.org including: competitive compensation benchmarking for offers, benefits package presentation, streamlined benefits enrollment, payroll onboarding efficiency (data collection to first paycheck), offer accuracy review, enrollment technology assessment, new hire communications, first paycheck timeline optimization, compliance processing, cost-per-hire tracking, and candidate experience in compensation discussions.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'New Hire Compensation Optimization (Gemini)', text: 'Optimize new employee compensation administration for GVEC.org including: market-competitive offer development support, benefits package presentation, enrollment process streamlining, payroll onboarding workflow optimization, offer letter verification, benefits enrollment technology, new hire communication materials, time-to-pay efficiency, compliance documentation, cost tracking, and candidate experience enhancement in total rewards discussions.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'New Hire Compensation Optimization (Perplexity)', text: 'Research new hire payroll and benefits best practices in energy cooperatives. Then create optimization framework for GVEC.org including: onboarding workflows from similar organizations, enrollment process efficiencies, communication approaches, technology platforms, compliance procedures, time-to-first-paycheck benchmarks, and implementation guidance with peer examples.' },
+            
+            { role: 'Payroll & Benefits Manager', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Total Rewards for Retention (Claude)', text: 'Support retention through compensation and benefits optimization for GVEC.org including: pay equity audit and remediation recommendations, benefits utilization analysis and program optimization, retention bonus and incentive program design, competitive total rewards benchmarking for retention risk roles, flexible benefits options exploration, benefits communication enhancement for value perception, wellness program ROI analysis and recommendations, work-life benefits expansion (flexibility, PTO, family support), total rewards statement design for transparency, benefits satisfaction survey and action planning, and retention cost-benefit analysis for program investments.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Total Rewards for Retention (ChatGPT)', text: 'Enhance retention through total rewards for GVEC.org including: pay equity analysis and adjustments, benefits utilization and optimization, retention incentive design, competitive benchmarking for high-turnover roles, flexible benefits exploration, benefits communication improvements, wellness program evaluation, work-life benefits expansion, total rewards transparency tools, benefits satisfaction assessment, and retention program ROI analysis.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Total Rewards for Retention (Gemini)', text: 'Develop retention-focused compensation strategy for GVEC.org including: pay equity audit with remediation plan, benefits portfolio optimization based on utilization, retention incentive framework, competitive total rewards benchmarking, flexible benefits program design, benefits value communication strategy, wellness program effectiveness analysis, work-life benefits enhancement, total rewards statement creation, benefits satisfaction measurement, and program investment cost-benefit analysis.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Total Rewards for Retention (Perplexity)', text: 'Research retention-focused compensation and benefits in utility cooperatives. Then create strategy for GVEC.org including: pay equity frameworks from similar organizations, benefits programs with proven retention impact, retention incentive models, wellness program benchmarks, work-life benefits in the sector, communication best practices, and implementation plan with peer data.' },
+            
+            { role: 'Payroll & Benefits Manager', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Performance-Based Compensation (Claude)', text: 'Integrate compensation with performance management for GVEC.org including: merit increase framework design linked to performance ratings, bonus and incentive calculation tied to performance outcomes, pay-for-performance communication strategy, salary adjustment timing aligned with performance cycle, performance-based promotion compensation guidelines, manager training on compensation-performance discussions, compensation modeling tools for performance-based increases, budget allocation for merit and performance pay, pay transparency in performance-compensation linkage, compliance with pay equity in performance adjustments, and annual compensation-performance cycle coordination.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Performance-Based Compensation (ChatGPT)', text: 'Link compensation to performance at GVEC.org including: merit increase matrix by performance rating, performance bonus calculation framework, pay-for-performance communication, salary adjustment timing with performance reviews, promotion compensation guidelines, manager training on pay-performance discussions, compensation modeling tools, merit budget allocation, pay transparency in performance linkage, equity compliance in adjustments, and annual cycle coordination.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Performance-Based Compensation (Gemini)', text: 'Design performance-based compensation framework for GVEC.org including: merit increase guidelines by performance level, incentive calculation methodology, compensation-performance communication strategy, review cycle timing alignment, promotion pay progression rules, manager enablement for compensation discussions, modeling tools for performance pay, budget framework for merit and bonuses, transparency approach, pay equity compliance, and annual cycle integration.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Performance-Based Compensation (Perplexity)', text: 'Research performance-based compensation in cooperative organizations. Then create framework for GVEC.org including: merit increase matrices from similar organizations, bonus structures linked to performance, pay-for-performance communication approaches, manager training models, budget allocation methods, pay equity practices, and implementation plan with peer references.' },
+            
+            { role: 'Payroll & Benefits Manager', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Total Rewards Strategy Execution (Claude)', text: 'Lead total rewards strategy execution for GVEC.org including: comprehensive market pricing analysis for all positions, salary structure design and maintenance (grades, ranges, minimums, midpoints, maximums), incentive plan design and administration (eligibility, targets, payouts), benefits package optimization (health, dental, vision, life, disability, retirement), benefits vendor selection and management, benefits cost containment initiatives, open enrollment planning and execution, total rewards communication strategy, benefits technology platform management, compliance management (ACA, ERISA, COBRA, HIPAA, reporting), pay equity audit and remediation, compensation governance and approval processes, annual benefits and compensation planning cycle, and total rewards ROI analysis.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Total Rewards Strategy Execution (ChatGPT)', text: 'Execute total rewards strategy for GVEC.org including: market compensation analysis, salary structure management, incentive plan administration, benefits portfolio optimization, vendor management, cost containment initiatives, open enrollment execution, total rewards communication, benefits technology administration, regulatory compliance (ACA, ERISA, COBRA, HIPAA), pay equity management, compensation governance, annual planning cycles, and program ROI measurement.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Total Rewards Strategy Execution (Gemini)', text: 'Manage total rewards programs for GVEC.org including: market pricing and benchmarking, compensation structure administration, incentive program design and management, benefits package optimization and cost management, vendor relationship management, enrollment planning and execution, total rewards communication strategy, benefits platform administration, compliance program management (ACA, ERISA, COBRA, HIPAA, reporting), pay equity audits, compensation governance framework, annual cycle management, and program effectiveness analysis.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Total Rewards Strategy Execution (Perplexity)', text: 'Research total rewards management in utility cooperatives. Then create comprehensive framework for GVEC.org including: compensation structures from similar organizations, incentive plan models, benefits packages in the sector, vendor selection criteria, cost containment strategies, compliance requirements, open enrollment best practices, technology platforms, and program management approach with industry benchmarks.' },
+            
+            { role: 'Payroll & Benefits Manager', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Compensation & Benefits Policies (Claude)', text: 'Develop compensation and benefits policies for GVEC.org including: compensation administration policy (pay decisions, adjustments, equity), salary increase and promotion policy, incentive plan policies and governance, benefits eligibility and enrollment policies, leave policies (PTO, FMLA, disability, parental, bereavement), timekeeping and overtime policy, expense reimbursement policy, payroll processing policy and procedures, benefits administration procedures, COBRA policy and administration, retirement plan policies and compliance, pay transparency policy, policy communication and training materials, manager guidelines for policy application, and policy review and update schedule with compliance checks.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Compensation & Benefits Policies (ChatGPT)', text: 'Create payroll and benefits policies for GVEC.org including: compensation administration policy, salary adjustment guidelines, incentive plan governance, benefits eligibility policies, leave policies (all types), timekeeping and overtime policy, expense reimbursement, payroll procedures, benefits administration, COBRA policy, retirement plan policies, pay transparency guidelines, policy documentation and communication, manager training materials, and compliance review schedule.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Compensation & Benefits Policies (Gemini)', text: 'Design compensation and benefits policy framework for GVEC.org including: compensation administration policy with decision governance, salary and promotion guidelines, incentive policies, benefits eligibility and enrollment rules, comprehensive leave policies, time and attendance policy, expense reimbursement procedures, payroll processing standards, benefits administration procedures, COBRA compliance policy, retirement plan governance, pay transparency policy, communication and training materials, manager application guides, and policy maintenance with compliance audits.' },
+            { role: 'Payroll & Benefits Manager', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Compensation & Benefits Policies (Perplexity)', text: 'Research compensation and benefits policies in energy cooperatives. Then create policy framework for GVEC.org including: compensation policy examples from similar organizations, benefits administration policies, leave policy benchmarks, timekeeping policies, compliance requirements for cooperative structure, pay transparency approaches, policy communication best practices, and implementation guidance with peer references.' },
+
+            // TALENT ACQUISITION SPECIALIST - 24 prompts
+            { role: 'Talent Acquisition Specialist', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Talent Acquisition Planning (Claude)', text: 'Align talent acquisition with workforce planning for GVEC.org including: recruitment forecasting by quarter and department, talent pipeline mapping for critical roles, proactive sourcing strategy for hard-to-fill positions, recruitment capacity planning and resource allocation, diversity hiring goals by role and level, succession planning recruitment support, campus and early career recruitment strategy, recruitment marketing plan for workforce growth, recruitment technology needs assessment, talent market intelligence gathering and sharing, external talent pipeline development (passive candidates, talent communities), and quarterly recruitment planning aligned with workforce needs.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Talent Acquisition Planning (ChatGPT)', text: 'Support workforce planning through recruitment strategy for GVEC.org including: hiring forecasts by quarter, talent pipeline development for critical roles, sourcing strategy for specialized positions, recruitment capacity planning, diversity hiring targets, succession recruitment support, early career recruiting, recruitment marketing for growth, technology assessment, market intelligence, external pipeline building, and quarterly planning alignment with workforce needs.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Talent Acquisition Planning (Gemini)', text: 'Develop talent acquisition strategy supporting GVEC.org workforce planning including: recruitment demand forecasting, pipeline development for critical roles, proactive sourcing for specialized positions, capacity and resource planning, diversity hiring goals, succession support, early career strategy, recruitment marketing, technology requirements, market intelligence program, talent community development, and quarterly planning cycles aligned with workforce strategy.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Strategic Workforce Planning', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Talent Acquisition Planning (Perplexity)', text: 'Research talent acquisition planning in utility cooperatives. Then create strategy for GVEC.org including: recruitment forecasting methods used by similar organizations, pipeline development approaches for specialized roles, sourcing strategies for energy sector, diversity hiring practices, succession recruiting, market intelligence gathering, and planning framework with peer benchmarks.' },
+            
+            { role: 'Talent Acquisition Specialist', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'End-to-End Recruitment Optimization (Claude)', text: 'Optimize end-to-end recruitment for GVEC.org including: intake process redesign with hiring managers, job description optimization for clarity and inclusivity, multi-channel sourcing strategy (job boards, LinkedIn, employee referrals, agencies, direct sourcing), applicant screening and assessment methodology, interview process design and standardization, candidate evaluation scorecards, offer strategy and negotiation approach, candidate experience optimization across all touchpoints, recruitment metrics dashboard (time-to-fill, cost-per-hire, quality-of-hire, source effectiveness, candidate satisfaction), recruitment technology optimization (ATS, sourcing tools, scheduling), diversity and inclusion recruiting tactics, employer brand activation, and continuous process improvement based on data.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'End-to-End Recruitment Optimization (ChatGPT)', text: 'Transform recruitment processes for GVEC.org including: hiring manager intake optimization, job description best practices, multi-channel sourcing (job boards, social media, referrals, agencies, direct outreach), screening and assessment approach, structured interview design, candidate evaluation tools, offer development and negotiation, candidate experience enhancement, recruitment metrics and reporting (time, cost, quality, diversity, satisfaction), technology optimization (ATS and tools), diversity recruiting strategies, employer branding, and data-driven continuous improvement.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'End-to-End Recruitment Optimization (Gemini)', text: 'Redesign recruitment function for GVEC.org including: intake and job analysis process, position description optimization, comprehensive sourcing strategy across channels, screening and assessment methodology, structured interview framework, evaluation scorecards, offer strategy and approach, candidate experience journey optimization, recruitment analytics dashboard with key metrics, technology stack optimization, diversity and inclusion sourcing tactics, employer brand activation, and improvement cycle based on metrics.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Talent Acquisition/Recruitment Optimization', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'End-to-End Recruitment Optimization (Perplexity)', text: 'Research recruitment optimization in energy cooperatives and utility sector. Then redesign processes for GVEC.org including: sourcing strategies from similar organizations, screening and assessment best practices, structured interview approaches, candidate experience benchmarks, recruitment metrics used in the sector, technology platforms, diversity strategies, employer branding tactics, and implementation plan with peer examples.' },
+            
+            { role: 'Talent Acquisition Specialist', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Quality-of-Hire and Retention (Claude)', text: 'Support retention through talent acquisition for GVEC.org including: quality-of-hire tracking and improvement (90-day performance, 1-year retention, hiring manager satisfaction), realistic job preview development to set accurate expectations, hiring for culture fit and values alignment assessment, onboarding experience optimization (pre-boarding through 90 days), new hire check-in process design (30/60/90 days), early turnover analysis and prevention, hiring manager feedback loop on new hire quality, selection process validation for retention predictors, candidate assessment tools for retention indicators, new hire cohort tracking and analysis, and partnership with HR on retention of recent hires.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Quality-of-Hire and Retention (ChatGPT)', text: 'Improve retention through hiring quality for GVEC.org including: quality-of-hire measurement (performance, retention, satisfaction), realistic job previews, culture fit assessment, onboarding optimization, new hire check-ins (30/60/90 days), early turnover analysis, hiring manager feedback on new hire success, selection validation for retention, assessment tools for retention predictors, new hire tracking, and collaboration with HR on recent hire retention.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Quality-of-Hire and Retention (Gemini)', text: 'Enhance retention through talent acquisition for GVEC.org including: quality-of-hire metrics and improvement, realistic job preview development, culture and values fit assessment, onboarding experience optimization, structured new hire check-in process, early turnover root cause analysis, hiring manager feedback loops, selection process validation for retention outcomes, assessment methodology for retention indicators, new hire cohort analysis, and HR partnership on retention initiatives.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Employee Retention Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Quality-of-Hire and Retention (Perplexity)', text: 'Research talent acquisition retention practices in utility organizations. Then create strategy for GVEC.org including: quality-of-hire metrics from similar organizations, realistic job preview approaches, culture fit assessment tools, onboarding best practices with retention impact, early turnover prevention tactics, selection validation methods, and retention-focused hiring framework with peer data.' },
+            
+            { role: 'Talent Acquisition Specialist', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Competency-Based Hiring (Claude)', text: 'Align talent acquisition with performance management for GVEC.org including: competency-based interview design aligned with performance criteria, behavioral interview questions mapped to performance competencies, candidate assessment tools predicting performance, hiring manager training on competency-based interviewing, selection criteria validation against performance outcomes, quality-of-hire measurement using performance data, new hire performance tracking and hiring decision analysis, interview scorecard alignment with performance evaluation dimensions, performance-predictive assessment integration, hiring manager feedback on candidate-performance alignment, and continuous refinement of selection based on performance correlations.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Competency-Based Hiring (ChatGPT)', text: 'Integrate hiring with performance management for GVEC.org including: competency-based interview development, behavioral questions aligned to performance criteria, assessment tools for performance prediction, hiring manager training on competency interviewing, selection validation against performance, quality-of-hire tracking using performance data, new hire performance analysis, interview-performance alignment, predictive assessments, hiring manager feedback, and selection refinement based on performance correlations.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Competency-Based Hiring (Gemini)', text: 'Design performance-aligned talent acquisition for GVEC.org including: competency-based interview framework, behavioral interview bank mapped to performance dimensions, assessment methodology with performance predictive validity, hiring manager capability building, selection criteria validation, quality-of-hire metrics using performance outcomes, new hire performance tracking and analysis, interview-performance evaluation alignment, performance-predictive tools integration, stakeholder feedback loops, and continuous improvement based on performance data.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Performance Management System Design', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Competency-Based Hiring (Perplexity)', text: 'Research performance-based hiring practices in cooperative organizations. Then create framework for GVEC.org including: competency interview models from similar organizations, behavioral questions with performance validity, assessment tools with predictive effectiveness, selection validation approaches, quality-of-hire measurement linking hiring to performance, and implementation plan with peer references.' },
+            
+            { role: 'Talent Acquisition Specialist', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Total Rewards in Recruitment (Claude)', text: 'Support total rewards strategy through talent acquisition for GVEC.org including: market salary intelligence gathering and competitive analysis, offer competitiveness assessment and recommendations, compensation negotiation strategy and guidelines, benefits package presentation and value communication to candidates, total rewards messaging in recruitment marketing, compensation transparency approach with candidates, offer acceptance rate analysis and improvement, salary expectation management throughout hiring process, competitive intelligence on total rewards from candidates, offer decline analysis with compensation factors, collaboration with compensation team on market trends, and employer value proposition development emphasizing total rewards.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Total Rewards in Recruitment (ChatGPT)', text: 'Align recruiting with compensation strategy for GVEC.org including: market salary research and competitive intelligence, offer competitiveness analysis, negotiation strategy and tactics, benefits communication to candidates, total rewards messaging in recruiting, compensation transparency with candidates, offer acceptance tracking and improvement, salary expectation management, competitive intelligence from candidate market, offer decline analysis, partnership with compensation team, and EVP development highlighting rewards.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Total Rewards in Recruitment (Gemini)', text: 'Integrate total rewards with talent acquisition for GVEC.org including: competitive salary intelligence program, offer competitiveness evaluation and recommendations, compensation negotiation framework, benefits presentation and value communication, total rewards messaging in recruitment brand, transparency approach with candidates, offer acceptance metrics and optimization, salary expectation management process, competitive market intelligence from candidates, decline analysis with compensation factors, collaboration with compensation function, and employer value proposition emphasizing total rewards.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'Compensation & Benefits Strategy', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Total Rewards in Recruitment (Perplexity)', text: 'Research talent acquisition compensation practices in utility cooperatives. Then create strategy for GVEC.org including: market salary intelligence methods, offer competitiveness approaches from similar organizations, negotiation frameworks, benefits communication in hiring, total rewards messaging, compensation transparency practices, offer acceptance optimization, and candidate market intelligence with peer benchmarks.' },
+            
+            { role: 'Talent Acquisition Specialist', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Claude', title: 'Recruitment Policies (Claude)', text: 'Support HR policy development through talent acquisition for GVEC.org including: recruitment policy development (hiring authority, approval workflows, offer approvals, internal mobility, referral program, background checks, drug testing, employment verification), equal employment opportunity (EEO) policy implementation in recruiting, candidate data privacy policy and compliance, interview policy and guidelines (structured process, legal compliance, documentation), social media and online screening policy, applicant accommodation policy (ADA), temporary and contract staffing policy, recruitment vendor and agency policy, pre-employment assessment policy, policy communication to hiring managers, policy training for interviewers, and policy compliance auditing in recruitment process.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'ChatGPT', title: 'Recruitment Policies (ChatGPT)', text: 'Develop talent acquisition policies for GVEC.org including: recruitment policy (hiring process, approvals, internal mobility, referrals, background checks, drug testing), EEO policy in recruiting, candidate privacy and data policy, interview policy with legal compliance, social media screening policy, candidate accommodation policy, contingent staffing policy, vendor/agency policy, pre-employment testing policy, manager communication and training, and compliance auditing in hiring.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Gemini', title: 'Recruitment Policies (Gemini)', text: 'Create recruitment policy framework for GVEC.org including: comprehensive recruitment policy (process, approvals, internal mobility, referrals, background screens, drug testing), EEO compliance in hiring, candidate data privacy policy, structured interview policy with legal guidelines, social media policy, ADA accommodation policy, contingent workforce policy, vendor management policy, assessment and testing policy, stakeholder communication and training, policy application monitoring, and compliance audit procedures.' },
+            { role: 'Talent Acquisition Specialist', usecase: 'HR Policy Development', complexity: 'Intermediate', reasoning: 'Actionable', platform: 'Perplexity', title: 'Recruitment Policies (Perplexity)', text: 'Research talent acquisition policies in energy cooperatives. Then create policy framework for GVEC.org including: recruitment policy examples from similar organizations, EEO compliance requirements, candidate privacy regulations, interview policy best practices, screening policies, accommodation requirements for cooperative sector, vendor management policies, assessment policies, and implementation guidance with peer references.' },
+        ];
+
+        // Filter state
+        let selectedFilters = {
+            roles: [],
+            platform: [],
+            usecase: null
+        };
+
+        // Initialize
+        const roles = [...new Set(promptData.map(p => p.role))];
+        const platforms = ['Claude', 'ChatGPT', 'Gemini', 'Perplexity'];
+
+        function initializeFilters() {
+            createFilterGroup('roleFilters', 'roles', roles);
+            createFilterGroup('platformFilters', 'platform', platforms);
+        }
+
+        function createFilterGroup(containerId, filterType, items) {
+            const container = document.getElementById(containerId);
+            items.forEach(item => {
+                const label = document.createElement('label');
+                label.className = 'filter-option';
+                label.innerHTML = `
+                    <input type="checkbox" value="${item}" data-filter="${filterType}">
+                    <label>${item}</label>
+                `;
+                container.appendChild(label);
+
+                label.querySelector('input').addEventListener('change', function() {
+                    if (this.checked) {
+                        selectedFilters[filterType].push(this.value);
+                    } else {
+                        selectedFilters[filterType] = selectedFilters[filterType].filter(v => v !== this.value);
+                    }
+                    applyFilters();
+                });
+            });
+        }
+
+        // Use case buttons
+        document.querySelectorAll('.use-case-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const usecase = this.dataset.usecase;
+                
+                // Toggle active state
+                if (this.classList.contains('active')) {
+                    this.classList.remove('active');
+                    selectedFilters.usecase = null;
+                } else {
+                    document.querySelectorAll('.use-case-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedFilters.usecase = usecase;
+                }
+                
+                applyFilters();
+            });
+        });
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            let filtered = promptData.filter(prompt => {
+                const matchSearch = !searchTerm || 
+                    prompt.title.toLowerCase().includes(searchTerm) ||
+                    prompt.text.toLowerCase().includes(searchTerm) ||
+                    prompt.role.toLowerCase().includes(searchTerm) ||
+                    prompt.usecase.toLowerCase().includes(searchTerm);
+
+                const matchRole = selectedFilters.roles.length === 0 || selectedFilters.roles.includes(prompt.role);
+                const matchPlatform = selectedFilters.platform.length === 0 || selectedFilters.platform.includes(prompt.platform);
+                const matchUseCase = !selectedFilters.usecase || selectedFilters.usecase === prompt.usecase;
+
+                return matchSearch && matchRole && matchPlatform && matchUseCase;
+            });
+
+            displayPrompts(filtered);
+            updateResultCount(filtered.length);
+        }
+
+        function displayPrompts(prompts) {
+            const container = document.getElementById('promptsContainer');
+            
+            if (prompts.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <h2>🔍 No Prompts Found</h2>
+                        <p>Try adjusting your search or filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = prompts.map((prompt, index) => `
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <span class="prompt-title">${prompt.title}</span>
+                        <span class="prompt-role">${prompt.role}</span>
+                    </div>
+                    <div class="prompt-metadata">
+                        <span class="badge badge-complexity">${prompt.complexity}</span>
+                        <span class="badge badge-reasoning">${prompt.reasoning}</span>
+                        <span class="badge badge-platform">${prompt.platform}</span>
+                        <span class="badge badge-usecase">${prompt.usecase.split(' ')[0]}</span>
+                    </div>
+                    <p class="prompt-text">${prompt.text}</p>
+                    <div class="prompt-actions">
+                        <button class="copy-btn" onclick="copyToClipboard(${index})">📋 Copy</button>
+                        <button class="expand-btn" onclick="showModal(${index})">📖 View</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateResultCount(count) {
+            document.getElementById('resultCount').textContent = count;
+        }
+
+        function copyToClipboard(index) {
+            const prompt = promptData[index];
+            const text = prompt.text;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✅ Prompt copied to clipboard!');
+                const btn = event.target;
+                btn.classList.add('copied');
+                btn.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.textContent = '📋 Copy';
+                }, 2000);
+            });
+        }
+
+        function showModal(index) {
+            const prompt = promptData[index];
+            document.getElementById('modalTitle').textContent = prompt.title;
+            document.getElementById('modalBody').innerHTML = `
+                <p><strong>Role:</strong> ${prompt.role}</p>
+                <p><strong>Use Case:</strong> ${prompt.usecase}</p>
+                <p><strong>Complexity:</strong> ${prompt.complexity}</p>
+                <p><strong>Reasoning Type:</strong> ${prompt.reasoning}</p>
+                <p><strong>Platform:</strong> ${prompt.platform}</p>
+                <hr style="margin: 20px 0; border: none; border-top: 2px solid #e0e0e0;">
+                <p style="white-space: pre-wrap;">${prompt.text}</p>
+            `;
+            document.getElementById('modalCopyBtn').onclick = () => copyToClipboard(index);
+            document.getElementById('promptModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('promptModal').classList.remove('show');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.querySelector('.reset-btn').addEventListener('click', () => {
+            selectedFilters = { roles: [], platform: [], usecase: null };
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            document.querySelectorAll('.use-case-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('searchInput').value = '';
+            applyFilters();
+        });
+        document.querySelector('.close-btn').addEventListener('click', closeModal);
+        document.getElementById('promptModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('promptModal')) closeModal();
+        });
+
+        // Initialize
+        initializeFilters();
+        applyFilters();
+    </script>
+</body>
+</html>
